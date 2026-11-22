@@ -21,25 +21,51 @@
   <link rel="canonical" href="https://heavit-website.vercel.app/" />
   <meta property="og:url" content="https://heavit-website.vercel.app/" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="preload" as="image" href="heavit-logo.png" />
+  <link rel="preload" as="image" href="heavit-logo-128.png" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261030" />
+  <link rel="stylesheet" href="styles.css?v=20261122" />
 </head>
 <body>
 
+  <!-- Icon sprite: one stroked 24px system replaces the emoji that used to
+       stand in for icons (they rendered differently on every OS). -->
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <g id="i-pulse"><path d="M3 12h3.8l2.7-7.5 4 15L16.2 12H21"/></g>
+      <g id="i-dna"><path d="M5 3c0 4.6 4 6.1 7 7.6s7 3 7 7.6"/><path d="M19 3c0 4.6-4 6.1-7 7.6S5 13.6 5 18.2"/><path d="M7.4 5.4h9.2M6.3 9h4.4M13.3 15h4.4M7.4 18.6h9.2"/><path d="M5 21v-1M19 21v-1M5 4V3M19 4V3"/></g>
+      <g id="i-utensils"><path d="M5.2 3v5.6a2.1 2.1 0 0 0 4.2 0V3"/><path d="M7.3 8.6V21"/><path d="M16.6 3c-1.8 0-3.1 2-3.1 4.5s1.3 4.5 3.1 4.5 3.1-2 3.1-4.5S18.4 3 16.6 3Z"/><path d="M16.6 12v9"/></g>
+      <g id="i-message"><path d="M20.8 11.6a8.2 8.2 0 0 1-8.8 8.2 8.7 8.7 0 0 1-3.3-.6L3.2 21l1.8-5.2a8 8 0 0 1-.7-3.3 8.2 8.2 0 0 1 8.2-8.2 8.2 8.2 0 0 1 8.3 7.3Z"/><path d="M8.7 12h.01M12.2 12h.01M15.7 12h.01"/></g>
+      <g id="i-leaf"><path d="M11 20.5A7.5 7.5 0 0 1 9.7 6.3C15.4 5.1 17 4.6 19 2c1 2.1 2 4.4 2 8.4 0 5.6-4.5 10.1-10 10.1Z"/><path d="M2.5 21.5c0-3.1 1.9-5.6 5.2-6.3 2.5-.5 5-2.2 6.1-3.4"/></g>
+      <g id="i-book"><path d="M4 19.2A2.8 2.8 0 0 1 6.8 16.4H20"/><path d="M6.8 2.5H20v19H6.8A2.8 2.8 0 0 1 4 18.7V5.3a2.8 2.8 0 0 1 2.8-2.8Z"/><path d="M8.6 7h7.6"/></g>
+      <g id="i-trophy"><path d="M7 3.5h10v5.1a5 5 0 0 1-10 0V3.5Z"/><path d="M7 5.8H5.2a2.1 2.1 0 0 0 0 4.2H7M17 5.8h1.8a2.1 2.1 0 0 1 0 4.2H17"/><path d="M12 13.7v3.6M9.3 17.3h5.4M8.2 20.5h7.6"/></g>
+      <g id="i-lock"><rect x="4.2" y="10" width="15.6" height="11" rx="2.6"/><path d="M8 10V6.9a4 4 0 0 1 8 0V10"/><path d="M12 14.6v2.2"/></g>
+      <g id="i-sun"><circle cx="12" cy="12" r="3.9"/><path d="M12 2.4v2.2M12 19.4v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.4 12h2.2M19.4 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></g>
+      <g id="i-droplet"><path d="M12 2.8 7.1 8.3a6.9 6.9 0 1 0 9.8 0L12 2.8Z"/></g>
+      <g id="i-gauge"><path d="M3.4 17.4a9 9 0 1 1 17.2 0"/><path d="M12 17.4 15.8 12"/><circle cx="12" cy="17.4" r="1.4"/></g>
+      <g id="i-heart"><path d="M19.6 5.6a5 5 0 0 0-7.6.4 5 5 0 0 0-7.6-.4 5.4 5.4 0 0 0 .1 7.5L12 20.8l7.5-7.7a5.4 5.4 0 0 0 .1-7.5Z"/></g>
+      <g id="i-alert"><path d="M10.3 3.9 2.6 17.1a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9.2v4.4M12 17.1h.01"/></g>
+      <g id="i-star"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1.1 6.1L12 17l-5.5 2.9 1.1-6.1L3.2 9.5l6.1-.9L12 3Z"/></g>
+      <g id="i-flame"><path d="M12 2.6s5.6 4 5.6 9.3a5.6 5.6 0 0 1-11.2 0c0-2 .9-3.5 1.9-4.5.3 1.4 1.1 2.2 2 2.2 1.4 0 2-1.6 1.7-7Z"/></g>
+      <g id="i-sparkle"><path d="m11 2.8 1.7 4.7 4.7 1.7-4.7 1.7L11 15.6 9.3 10.9 4.6 9.2l4.7-1.7L11 2.8Z"/><path d="m18.2 15 .9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9.9-2.4Z"/></g>
+      <g id="i-shield"><path d="M12 2.6 4.4 5.8v5.5c0 4.7 3.2 8.4 7.6 10.1 4.4-1.7 7.6-5.4 7.6-10.1V5.8L12 2.6Z"/><path d="m8.9 11.9 2.2 2.2 4-4.3"/></g>
+    </defs>
+  </svg>
+
   <!-- ───────────────────────── NAV ───────────────────────── -->
   <header class="nav" id="nav">
+    <div class="nav__progress" aria-hidden="true"><i id="navProgress"></i></div>
     <div class="container nav__inner">
       <a href="#top" class="brand" aria-label="HeaVit home">
-  <img src="heavit-logo.png" alt="HeaVit Logo" class="brand__logo">
+  <img src="heavit-logo-128.png" alt="HeaVit Logo" class="brand__logo" width="128" height="128" fetchpriority="high">
   <span class="brand__name">HeaVit</span>
 </a>
-      <nav class="nav__links" aria-label="Primary">
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <span class="nav__pill" aria-hidden="true"></span>
         <a href="#features">Features</a>
         <a href="#ai">AI Tools</a>
         <a href="#science">Science</a>
@@ -54,6 +80,7 @@
         <span></span><span></span><span></span>
       </button>
     </div>
+    <div class="nav__scrim" id="navScrim" hidden></div>
     <div class="nav__mobile" id="navMobile">
       <a href="#features">Features</a>
       <a href="#ai">AI Tools</a>
@@ -70,46 +97,49 @@
   <!-- ───────────────────────── HERO ───────────────────────── -->
   <section class="hero">
     <div class="hero__glow"></div>
+    <div class="hero__aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hero__mesh" aria-hidden="true"></div>
     <div class="container hero__inner">
-      <div class="hero__copy reveal">
-        <span class="eyebrow eyebrow--light">
+      <div class="hero__copy">
+        <span class="eyebrow eyebrow--light anim" style="--d:.05s">
           <span class="dot"></span> AI Nutrition · Calibrated to Your Body
         </span>
         <h1 class="hero__title">
-          Nutrition intelligence,<br />tuned to <span class="hl">your body.</span>
+          <span class="anim" style="--d:.14s">Nutrition intelligence,</span>
+          <span class="anim" style="--d:.23s">tuned to <span class="hl">your body.</span></span>
         </h1>
-        <p class="hero__sub">
+        <p class="hero__sub anim" style="--d:.32s">
           Generic calorie apps give everyone the same baseline. HeaVit calibrates to your
           ancestry and metabolism, whether South Asian or Western, so you snap your plate, decode
           your bloodwork, and get a clinical-grade plan that fits how <em>you</em> actually eat.
         </p>
-        <div class="hero__cta">
+        <div class="hero__cta anim" style="--d:.41s">
           <a href="#get" class="btn btn--lime">Get the app →</a>
           <a href="#how" class="btn btn--ghost-light">See how it works</a>
         </div>
-      <div class="coming-soon">
+      <div class="coming-soon anim" style="--d:.5s">
     <span>Now on Google Play &middot; iOS coming soon</span>
     <a href="https://play.google.com/store/apps/details?id=com.heavit.app" class="coming-soon__link" target="_blank" rel="noopener" aria-label="Get HeaVit on Google Play">
-      <img src="images/google-play.png" alt="Get it on Google Play">
+      <img src="images/google-play.png" alt="Get it on Google Play" width="646" height="250" decoding="async">
     </a>
-    <img src="images/app-store-badge.svg" alt="Coming soon to the App Store" class="coming-soon__pending">
+    <img src="images/app-store-badge.svg" alt="Coming soon to the App Store" class="coming-soon__pending" width="120" height="40" decoding="async">
 </div>
-        <div class="hero__proof">
-          <div><strong>5</strong><span>AI-powered tools</span></div>
-          <div><strong>4</strong><span>composable knowledge layers</span></div>
-          <div><strong>2</strong><span>cuisines built in: Indian &amp; Western</span></div>
+        <div class="hero__proof anim" style="--d:.59s">
+          <div><strong data-count="5">5</strong><span>AI-powered tools</span></div>
+          <div><strong data-count="4">4</strong><span>composable knowledge layers</span></div>
+          <div><strong data-count="2">2</strong><span>cuisines built in: Indian &amp; Western</span></div>
         </div>
       </div>
 
       <!-- App mockup -->
-      <div class="hero__art reveal">
-        <div class="phone">
+      <div class="hero__art anim anim--art" style="--d:.3s" id="heroArt">
+        <div class="phone" id="heroPhone">
           <div class="phone__notch"></div>
           <div class="phone__screen">
             <div class="appcard appcard--hero">
               <div class="app-row app-row--head">
                 <span class="app-brand">HeaVit</span>
-                <span class="app-streak">🔥 12</span>
+                <span class="app-streak"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-flame"/></svg> 12</span>
               </div>
               <p class="app-greet">Good morning, Emma 👋</p>
 
@@ -117,15 +147,15 @@
                 <svg viewBox="0 0 120 120" class="ring" aria-hidden="true">
                   <circle class="ring__track" cx="60" cy="60" r="52"></circle>
                   <circle class="ring__fill" cx="60" cy="60" r="52"
-                          stroke-dasharray="326.7" stroke-dashoffset="62"></circle>
+                          stroke-dasharray="326.7" stroke-dashoffset="326.7" data-ring="62"></circle>
                 </svg>
                 <div class="app-score__center">
-                  <span class="app-score__num">81</span>
+                  <span class="app-score__num" data-count="81">81</span>
                   <span class="app-score__lbl">Health Score</span>
                 </div>
               </div>
 
-              <div class="app-macros">
+              <div class="app-macros" data-bars>
                 <div class="macro"><span>Protein</span><i style="--w:72%"></i></div>
                 <div class="macro"><span>Carbs</span><i style="--w:54%;--c:#3F6653"></i></div>
                 <div class="macro"><span>Fat</span><i style="--w:40%;--c:#2C694E"></i></div>
@@ -133,7 +163,7 @@
             </div>
 
             <div class="appcard appcard--ai">
-              <span class="ai-tag"><span class="dot dot--lime"></span> Personalised · HeaVit AI</span>
+              <span class="ai-tag"><svg class="ic ic--xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sparkle"/></svg> Personalised · HeaVit AI</span>
               <p>You have <b>620 kcal</b> left. Try grilled salmon with quinoa and greens,
                 lean protein that hits your target. 💪</p>
             </div>
@@ -142,7 +172,7 @@
 
         <!-- Floating plate-score chip -->
         <div class="floatcard floatcard--plate">
-          <div class="floatcard__score">82</div>
+          <div class="floatcard__score" data-count="82">82</div>
           <div>
             <strong>Plate scored</strong>
             <span>Chicken · Quinoa · Greens</span>
@@ -150,7 +180,7 @@
         </div>
         <!-- Floating biomarker chip -->
         <div class="floatcard floatcard--bio">
-          <span class="bio-emoji">🩸</span>
+          <span class="bio-emoji"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-droplet"/></svg></span>
           <div>
             <strong>HbA1c 5.8%</strong>
             <span>Borderline · plan adjusted</span>
@@ -162,9 +192,9 @@
 
   <!-- ───────────────────────── MARQUEE / STATS BAR ───────────────────────── -->
   <section class="statsbar">
-    <div class="container statsbar__inner reveal">
+    <div class="container statsbar__inner reveal" data-stagger>
       <div class="stat"><strong>3-5×</strong><span>higher insulin-resistance risk in South Asians, calibrated for</span></div>
-      <div class="stat"><strong>90+</strong><span>countries' banned additives flagged</span></div>
+      <div class="stat"><strong data-count="90" data-suffix="+">90+</strong><span>countries' banned additives flagged</span></div>
       <div class="stat"><strong>7-day</strong><span>plans from your conditions &amp; bloodwork</span></div>
       <div class="stat"><strong>24/7</strong><span>AI coach that knows your data</span></div>
     </div>
@@ -240,10 +270,11 @@
           </ul>
         </div>
         <div class="feature__art">
-          <div class="chatdemo">
+          <div class="chatdemo" id="chatDemo">
             <div class="bubble bubble--user">What should I eat for dinner tonight?</div>
+            <div class="bubble bubble--typing" aria-hidden="true"><i></i><i></i><i></i></div>
             <div class="bubble bubble--ai">
-              <span class="ai-tag"><span class="dot dot--lime"></span> Personalised · HeaVit AI</span>
+              <span class="ai-tag"><svg class="ic ic--xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sparkle"/></svg> Personalised · HeaVit AI</span>
               Based on today's 620 kcal left and your pre-diabetes goal: <b>grilled chicken</b>,
               a <b>lentil &amp; spinach salad</b>, and a side of <b>Greek yoghurt</b>. Low GI, ~30g protein,
               and the fibre helps blunt the post-meal glucose spike. 🌙
@@ -269,9 +300,9 @@
         <div class="feature__art">
           <div class="appcard appcard--plate">
             <span class="muted-eyebrow">Plate Health Score</span>
-            <div class="plate-score">82<small>/100</small></div>
-            <div class="plate-badge">🌟 Excellent</div>
-            <div class="plate-bars">
+            <div class="plate-score"><span data-count="82">82</span><small>/100</small></div>
+            <div class="plate-badge"><svg class="ic ic--xs" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg> Excellent</div>
+            <div class="plate-bars" data-bars>
               <div class="pb"><span>Protein</span><i style="--w:88%"></i></div>
               <div class="pb"><span>Fibre</span><i style="--w:74%"></i></div>
               <div class="pb"><span>Glycemic load</span><i style="--w:80%"></i></div>
@@ -297,10 +328,10 @@
         </div>
         <div class="feature__art">
           <div class="appcard appcard--bio">
-            <div class="bio-row"><span>☀️ Vitamin D</span><b class="b-low">18 ng/mL · Low</b></div>
-            <div class="bio-row"><span>🍬 Fasting Glucose</span><b class="b-warn">108 · Borderline</b></div>
-            <div class="bio-row"><span>🩸 HbA1c</span><b class="b-warn">5.8% · Borderline</b></div>
-            <div class="bio-row"><span>🫀 Cholesterol</span><b class="b-ok">188 · Normal</b></div>
+            <div class="bio-row"><span><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"/></svg> Vitamin D</span><b class="b-low">18 ng/mL · Low</b></div>
+            <div class="bio-row"><span><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gauge"/></svg> Fasting Glucose</span><b class="b-warn">108 · Borderline</b></div>
+            <div class="bio-row"><span><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-droplet"/></svg> HbA1c</span><b class="b-warn">5.8% · Borderline</b></div>
+            <div class="bio-row"><span><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg> Cholesterol</span><b class="b-ok">188 · Normal</b></div>
             <div class="bio-cta">+ Add 2 eggs &amp; fatty fish 3×/week · swap white bread for whole grain</div>
           </div>
         </div>
@@ -348,12 +379,12 @@
         </div>
         <div class="feature__art">
           <div class="appcard appcard--label">
-            <div class="label-tiles">
-              <div class="lt lt--ok"><b>6</b><span>Safe</span></div>
-              <div class="lt lt--warn"><b>3</b><span>Caution</span></div>
-              <div class="lt lt--bad"><b>2</b><span>Avoid</span></div>
+            <div class="label-tiles" data-stagger>
+              <div class="lt lt--ok"><b data-count="6">6</b><span>Safe</span></div>
+              <div class="lt lt--warn"><b data-count="3">3</b><span>Caution</span></div>
+              <div class="lt lt--bad"><b data-count="2">2</b><span>Avoid</span></div>
             </div>
-            <div class="label-verdict">☠️ Contains TBHQ &amp; trans fat · banned in the EU</div>
+            <div class="label-verdict"><svg class="ic ic--sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"/></svg> Contains TBHQ &amp; trans fat · banned in the EU</div>
             <div class="label-alt">Try: a handful of almonds or air-popped popcorn instead</div>
           </div>
         </div>
@@ -368,39 +399,39 @@
         <span class="eyebrow">Everything else</span>
         <h2 class="h2">A complete metabolic-health companion.</h2>
       </div>
-      <div class="bento reveal">
+      <div class="bento reveal" data-stagger data-spotlight>
         <article class="bcard bcard--wide">
-          <span class="bicon">🫀</span>
+          <span class="bicon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pulse"/></svg></span>
           <h4>Metabolic Health Score</h4>
           <p>A live 0-100 score from visceral-fat risk (waist-to-height), protein adequacy, plate quality, consistency and calorie balance, with a clear weekly breakdown.</p>
         </article>
         <article class="bcard">
-          <span class="bicon">🧬</span>
+          <span class="bicon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dna"/></svg></span>
           <h4>Family &amp; Genetic Risk</h4>
           <p>Log conditions across your family tree to surface hereditary risk and the exact biomarkers to watch.</p>
         </article>
         <article class="bcard">
-          <span class="bicon">🍽️</span>
+          <span class="bicon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-utensils"/></svg></span>
           <h4>Smart Meal Logging</h4>
           <p>An ever-growing library of Indian &amp; global foods, AI portion estimates from a description, and goals calibrated to your body.</p>
         </article>
         <article class="bcard">
-          <span class="bicon">💬</span>
+          <span class="bicon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-message"/></svg></span>
           <h4>Ask HeaVit Anything</h4>
           <p>A personal AI nutrition coach in your pocket. Get instant, judgment-free answers about your meals, your labels and your body, calibrated to you.</p>
         </article>
         <article class="bcard">
-          <span class="bicon">🌿</span>
+          <span class="bicon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-leaf"/></svg></span>
           <h4>Ayurveda Mode</h4>
           <p>Optional dosha, agni and dinacharya guidance woven into your daily insights and meal plans.</p>
         </article>
         <article class="bcard">
-          <span class="bicon">📖</span>
+          <span class="bicon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg></span>
           <h4>Recipe Library</h4>
           <p>Indian &amp; Western recipes with diet filters, calorie ranges and lectin-load flags.</p>
         </article>
         <article class="bcard bcard--wide">
-          <span class="bicon">🏆</span>
+          <span class="bicon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trophy"/></svg></span>
           <h4>Streaks, Badges &amp; Leaderboards</h4>
           <p>Build daily streaks, earn milestones, and climb city, state and national leaderboards. The fun that keeps you consistent.</p>
         </article>
@@ -410,6 +441,7 @@
 
   <!-- ───────────────────────── SCIENCE ───────────────────────── -->
   <section class="section section--dark" id="science">
+    <div class="hero__aurora hero__aurora--soft" aria-hidden="true"><i></i><i></i></div>
     <div class="container">
       <div class="section__head reveal">
         <span class="eyebrow eyebrow--light">The knowledge layer</span>
@@ -420,7 +452,7 @@
           so the advice fits your body, your conditions and your kitchen.
         </p>
       </div>
-      <div class="science-grid reveal">
+      <div class="science-grid reveal" data-stagger data-spotlight>
         <div class="scard">
           <span class="snum">01</span>
           <h4>Diet Philosophy</h4>
@@ -452,7 +484,8 @@
         <span class="eyebrow">How it works</span>
         <h2 class="h2">From signup to clinical-grade guidance in minutes.</h2>
       </div>
-      <div class="steps reveal">
+      <div class="steps reveal" data-stagger data-spotlight>
+        <span class="steps__rail" aria-hidden="true"><i></i></span>
         <div class="step">
           <span class="step__n">1</span>
           <h4>Build your profile</h4>
@@ -480,7 +513,7 @@
   <!-- ───────────────────────── PRIVACY ───────────────────────── -->
   <section class="section">
     <div class="container privacy reveal">
-      <div class="privacy__icon">🔒</div>
+      <div class="privacy__icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg></div>
       <div>
         <span class="eyebrow">Privacy first</span>
         <h2 class="h2">Your health data stays yours.</h2>
@@ -502,7 +535,7 @@
         <span class="eyebrow">Loved by early users</span>
         <h2 class="h2">Real food. Real data. Real change.</h2>
       </div>
-      <div class="quotes reveal">
+      <div class="quotes reveal" data-stagger data-spotlight>
         <figure class="quote">
           <blockquote>“Finally an app that scores my actual dinners, not some idealised plate. The scores keep me honest at every meal.”</blockquote>
           <figcaption><span class="avatar">E</span> Emma · Austin</figcaption>
@@ -531,12 +564,13 @@
       <!-- Billing toggle (India shows monthly + annual; international is annual-only) -->
       <div class="pricing__controls reveal">
         <div class="seg" id="billingSeg" role="group" aria-label="Billing period">
+          <span class="seg__pill" aria-hidden="true"></span>
           <button type="button" class="seg__btn is-active" data-billing="annual">Annual <span class="seg__save">Save up to 48%</span></button>
           <button type="button" class="seg__btn" data-billing="quarterly">3 months</button>
         </div>
       </div>
 
-      <div class="pricing reveal">
+      <div class="pricing reveal" data-stagger data-spotlight>
         <div class="price" data-plan="basic">
           <h4 class="price__name">Basic</h4>
           <div class="price__amt"><span class="price__main" data-amt>₹1,499</span><span class="price__per" data-per>/year</span></div>
@@ -581,30 +615,30 @@
         <span class="eyebrow">FAQ</span>
         <h2 class="h2">Questions, answered.</h2>
       </div>
-      <div class="faq reveal">
+      <div class="faq reveal" id="faq" data-stagger>
         <details class="faq__item">
           <summary>What makes HeaVit different from Yazio, HealthifyMe or Cal AI?</summary>
-          <p>HeaVit calibrates to <em>your</em> body: risk thresholds matched to your ancestry, a growing Indian &amp; Western food library with real portions, and AI that reads your bloodwork and family history. Whether you eat South Asian or Western food, it's clinical-grade guidance for your plate, not a one-size calorie counter.</p>
+          <div class="faq__body"><p>HeaVit calibrates to <em>your</em> body: risk thresholds matched to your ancestry, a growing Indian &amp; Western food library with real portions, and AI that reads your bloodwork and family history. Whether you eat South Asian or Western food, it's clinical-grade guidance for your plate, not a one-size calorie counter.</p></div>
         </details>
         <details class="faq__item">
           <summary>Is HeaVit a substitute for a doctor or dietitian?</summary>
-          <p>No. HeaVit provides personalised nutritional guidance for informational purposes. It doesn't diagnose, treat or cure disease. Always consult a qualified healthcare provider before making changes, especially if you have a condition or take medication.</p>
+          <div class="faq__body"><p>No. HeaVit provides personalised nutritional guidance for informational purposes. It doesn't diagnose, treat or cure disease. Always consult a qualified healthcare provider before making changes, especially if you have a condition or take medication.</p></div>
         </details>
         <details class="faq__item">
           <summary>How does the plate scan work?</summary>
-          <p>You snap a photo of your meal; AI vision identifies the foods, maps them to our food database, and scores the plate 0-100 across protein, fibre, glycemic load, refined carbs, sugar and oil, then suggests specific swaps to improve it.</p>
+          <div class="faq__body"><p>You snap a photo of your meal; AI vision identifies the foods, maps them to our food database, and scores the plate 0-100 across protein, fibre, glycemic load, refined carbs, sugar and oil, then suggests specific swaps to improve it.</p></div>
         </details>
         <details class="faq__item">
           <summary>Is my health data private?</summary>
-          <p>Yes. Your data is encrypted in transit and at rest, family-history stays on your device, and we never sell your data. Privacy and security are core to how HeaVit is built, following industry-standard data-protection practices.</p>
+          <div class="faq__body"><p>Yes. Your data is encrypted in transit and at rest, family-history stays on your device, and we never sell your data. Privacy and security are core to how HeaVit is built, following industry-standard data-protection practices.</p></div>
         </details>
         <details class="faq__item">
           <summary>Which diets does HeaVit support?</summary>
-          <p>Vegetarian, eggetarian, vegan, Jain, non-vegetarian and pescatarian, all strictly respected in every meal plan and suggestion.</p>
+          <div class="faq__body"><p>Vegetarian, eggetarian, vegan, Jain, non-vegetarian and pescatarian, all strictly respected in every meal plan and suggestion.</p></div>
         </details>
         <details class="faq__item">
           <summary>Where can I get it?</summary>
-          <p>HeaVit is live on Google Play &mdash; install it on Android today. The iOS version is coming soon to the App Store.</p>
+          <div class="faq__body"><p>HeaVit is live on Google Play &mdash; install it on Android today. The iOS version is coming soon to the App Store.</p></div>
         </details>
       </div>
     </div>
@@ -612,6 +646,7 @@
 
   <!-- ───────────────────────── FINAL CTA / LAUNCH ───────────────────────── -->
   <section class="section cta" id="get">
+    <div class="hero__aurora hero__aurora--soft" aria-hidden="true"><i></i><i></i></div>
     <div class="container cta__inner reveal">
       <span class="dot dot--lime"></span>
       <h2 class="cta__title">Your body's nutrition coach<br />is here.</h2>
@@ -624,11 +659,11 @@
       <div class="store-badges">
         <span class="store-badge-slot">
           <a href="https://play.google.com/store/apps/details?id=com.heavit.app" class="store-badges__link" target="_blank" rel="noopener" aria-label="Get HeaVit on Google Play">
-            <img src="images/google-play.png" alt="Get it on Google Play" style="height:44px;width:auto;" />
+            <img src="images/google-play.png" alt="Get it on Google Play" width="646" height="250" loading="lazy" decoding="async" style="height:44px;width:auto;" />
           </a>
         </span>
         <span class="store-badge-slot store-badge-slot--pending">
-          <img src="images/app-store-badge.svg" alt="Coming soon to the App Store" style="height:44px;width:auto;" />
+          <img src="images/app-store-badge.svg" alt="Coming soon to the App Store" width="120" height="40" loading="lazy" decoding="async" style="height:44px;width:auto;" />
         </span>
       </div>
       <p class="cta__fine">Now on Google Play &middot; coming soon to the App Store. HeaVit is not a substitute for medical advice.</p>
@@ -642,7 +677,7 @@
     <div class="container footer__inner">
       <div class="footer__brand">
         <a href="#top" class="brand brand--light">
-          <img src="heavit-logo.png" alt="HeaVit Logo" class="brand__logo">
+          <img src="heavit-logo-128.png" alt="HeaVit Logo" class="brand__logo" width="128" height="128" loading="lazy" decoding="async">
           <span class="brand__name">HeaVit</span>
         </a>
         <p>AI nutrition intelligence, calibrated to your body, whether South Asian or Western.</p>
@@ -678,6 +713,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261030"></script>
+  <script src="script.js?v=20261122"></script>
 </body>
 </html>
