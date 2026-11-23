@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.className = 'js';</script>
+  <title>HeaVit Weekly</title>
+  <meta name="description" content="HeaVit Weekly — the week’s most important health studies and news, explained in plain language, with a link to the source." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="HeaVit Weekly" />
+  <meta property="og:title" content="HeaVit Weekly" />
+  <meta property="og:description" content="The week’s most important health research, explained." />
+  <meta property="og:image" content="https://heavit-website.vercel.app/heavit-logo.png" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=20261122" />
+  <style>
+    /* A shared HeaVit Weekly story. Set in Newsreader, like the app, so the
+       story reads the same wherever it's opened. */
+    .wk { max-width: 700px; }
+    .wk__eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--primary); }
+    .wk__title { font-family: 'Newsreader', Georgia, serif; font-weight: 700; font-size: clamp(30px, 5vw, 44px); line-height: 1.15; color: var(--ink); margin: 10px 0 14px; letter-spacing: -.01em; }
+    .wk__meta { font-size: 13px; color: var(--muted); }
+    .wk__reviewed { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .wk__hero { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); margin-top: 24px; background: var(--tint); }
+    .wk__credit { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .wk__summary { font-family: 'Newsreader', Georgia, serif; font-weight: 600; font-size: 22px; line-height: 1.45; color: var(--ink); margin: 26px 0 18px; }
+    .wk__box { border-radius: 16px; padding: 18px 20px; margin: 0 0 18px; }
+    .wk__box--short { background: rgba(187, 221, 0, .14); border-left: 4px solid var(--primary); }
+    .wk__box--evidence { background: var(--tint); }
+    .wk__label { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .wk__box--short .wk__label { color: var(--primary); }
+    .wk__box ul { margin: 0; padding-left: 20px; }
+    .wk__box li { font-weight: 600; color: var(--ink); line-height: 1.55; margin: 4px 0; }
+    .wk__dots { display: inline-flex; gap: 4px; margin-right: 8px; vertical-align: middle; }
+    .wk__dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); display: inline-block; }
+    .wk__dots i.on { background: var(--primary); }
+    .wk__body { font-family: 'Newsreader', Georgia, serif; font-size: 20px; line-height: 1.65; color: var(--ink); }
+    .wk__body p { margin: 0 0 18px; }
+    .wk__body h2 { font-family: 'Newsreader', Georgia, serif; font-weight: 700; font-size: 25px; margin: 30px 0 10px; }
+    .wk__body ul { margin: 0 0 18px; padding-left: 22px; }
+    .wk__body li { margin: 6px 0; }
+    .wk__body a { color: var(--primary); font-weight: 600; }
+    .wk__body figure { margin: 22px 0; }
+    .wk__body figure img { width: 100%; border-radius: 14px; }
+    .wk__body figcaption { font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .wk__source { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-top: 10px; }
+    .wk__source strong { color: var(--ink); }
+    .wk__disc { font-size: 12px; color: var(--muted); margin-top: 18px; line-height: 1.6; }
+    .wk__cta { background: var(--dark); color: #fff; border-radius: var(--radius-lg); padding: 28px; margin-top: 34px; display: grid; gap: 14px; }
+    .wk__cta h3 { color: #fff; margin: 0; font-size: 20px; }
+    .wk__cta p { color: rgba(255,255,255,.75); margin: 0; }
+    .wk__btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .wk__state { text-align: center; padding: 60px 0; color: var(--muted); }
+    .wk__skel { height: 16px; border-radius: 8px; background: linear-gradient(90deg, var(--tint), #fff, var(--tint)); background-size: 200% 100%; animation: wkShimmer 1.2s infinite linear; margin: 12px 0; }
+    @keyframes wkShimmer { to { background-position: -200% 0; } }
+    @media (prefers-reduced-motion: reduce) { .wk__skel { animation: none; } }
+  </style>
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="/#top" class="brand" aria-label="HeaVit home">
+        <img src="/heavit-logo-128.png" alt="HeaVit Logo" class="brand__logo" width="128" height="128">
+        <span class="brand__name">HeaVit</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#faq">FAQ</a>
+      </nav>
+      <div class="nav__actions">
+        <a href="/#get" class="btn btn--primary btn--sm">Get the app</a>
+      </div>
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav__mobile" id="navMobile">
+      <a href="/#features">Features</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/#get">Get the app</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <article class="container wk" id="story" aria-live="polite">
+        <div class="wk__skel" style="width:30%"></div>
+        <div class="wk__skel" style="width:90%;height:34px"></div>
+        <div class="wk__skel" style="width:70%;height:34px"></div>
+        <div class="wk__skel" style="width:100%"></div>
+        <div class="wk__skel" style="width:96%"></div>
+        <div class="wk__skel" style="width:60%"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__bottom">
+      <p>© <span id="year"></span> HeaVit. All rights reserved.</p>
+      <p class="footer__disc">HeaVit provides general nutritional information and is not a substitute for professional medical advice, diagnosis or treatment.</p>
+    </div>
+  </footer>
+
+  <script src="/script.js?v=20261122"></script>
+  <script>
+    // ── A shared HeaVit Weekly story: /weekly?a=<article id> ─────────
+    // Reads the published story straight from HeaVit's database with the
+    // public key (the same one the app ships with). Only published stories
+    // whose time has come are readable — the database enforces that.
+    (function () {
+      var SUPABASE_URL = 'https://ngpftqwilmhbwoimifca.supabase.co';
+      var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ncGZ0cXdpbG1oYndvaW1pZmNhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQxMDEyMTUsImV4cCI6MjA4OTY3NzIxNX0.7ifT7oUCy0nGEyAlNn60GjQc-sy_kXLbqjY76Qf7glM';
+      var PLAY = 'https://play.google.com/store/apps/details?id=com.heavit.app';
+      var APPSTORE = 'https://apps.apple.com/app/id6788704899';
+      var EVIDENCE = {
+        review:        [3, 'Review of many studies', 'Pulls together the results of many studies — the strongest kind of evidence.'],
+        large_trial:   [3, 'Large human trial', 'Many people, randomly assigned — good at showing cause and effect.'],
+        guideline:     [3, 'Official guideline', 'Advice from a health authority, based on the weight of evidence.'],
+        small_trial:   [2, 'Small human trial', 'A real experiment in people, but small — worth watching, not yet settled.'],
+        observational: [2, 'Observational study', 'Shows a link between two things, not that one causes the other.'],
+        lab_animal:    [1, 'Early lab or animal study', 'Done in cells or animals — an early clue, not proof for people.'],
+        news:          [0, 'Health news', 'A policy, recall or announcement rather than a study.']
+      };
+      var root = document.getElementById('story');
+
+      // Everything from the database is escaped before it reaches the page.
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+      function safeUrl(u) { return /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : ''; }
+
+      // The same format the app reads (src/articleFormat.js): blank line
+      // between paragraphs, "## " headings, "- " bullets, ![caption](url),
+      // [words](url), and bare https:// links.
+      function inline(text) {
+        var out = '', rest = String(text), re = /\[([^\]]+)\]\(([^)\s]+)\)|https?:\/\/[^\s<>()]+[^\s<>().,;:!?]/g, last = 0, m;
+        while ((m = re.exec(rest)) !== null) {
+          out += esc(rest.slice(last, m.index));
+          var label = m[1] || m[0], url = safeUrl(m[2] || m[0]);
+          out += url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener nofollow">' + esc(label) + '</a>' : esc(m[0]);
+          last = m.index + m[0].length;
+        }
+        return out + esc(rest.slice(last));
+      }
+      function body(text) {
+        var html = '';
+        String(text || '').split(/\r?\n\s*\r?\n/).forEach(function (chunk) {
+          var lines = chunk.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+          var para = [], bullets = [];
+          function flushP() { if (para.length) { html += '<p>' + inline(para.join(' ')) + '</p>'; para = []; } }
+          function flushB() { if (bullets.length) { html += '<ul>' + bullets.map(function (b) { return '<li>' + inline(b) + '</li>'; }).join('') + '</ul>'; bullets = []; } }
+          lines.forEach(function (line) {
+            var img = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(line);
+            if (img && safeUrl(img[2])) { flushP(); flushB(); html += '<figure><img src="' + esc(safeUrl(img[2])) + '" alt="' + esc(img[1]) + '" loading="lazy">' + (img[1] ? '<figcaption>' + esc(img[1]) + '</figcaption>' : '') + '</figure>'; }
+            else if (line.indexOf('## ') === 0) { flushP(); flushB(); html += '<h2>' + inline(line.slice(3)) + '</h2>'; }
+            else if (/^[-•*]\s+/.test(line)) { flushP(); bullets.push(line.replace(/^[-•*]\s+/, '')); }
+            else { flushB(); para.push(line); }
+          });
+          flushP(); flushB();
+        });
+        return html;
+      }
+      function date(d) {
+        try { return new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; }
+      }
+      function appButtons(id) {
+        return '<div class="wk__cta"><h3>Read HeaVit Weekly every Monday</h3>' +
+          '<p>The week’s most important health research, explained — with how strong the evidence is, every time.</p>' +
+          '<div class="wk__btns">' +
+          (id ? '<a class="btn btn--lime" href="heavit://article/' + encodeURIComponent(id) + '">Open in the HeaVit app</a>' : '') +
+          '<a class="btn btn--ghost-light" href="' + APPSTORE + '" rel="noopener">App Store</a>' +
+          '<a class="btn btn--ghost-light" href="' + PLAY + '" rel="noopener">Google Play</a></div></div>';
+      }
+      function notFound() {
+        document.title = 'Story not found · HeaVit Weekly';
+        root.innerHTML = '<div class="wk__state"><h1 class="h2">Story not found</h1><p>It may have been taken down, or the link is incomplete.</p></div>' + appButtons(null);
+      }
+
+      var id = new URLSearchParams(location.search).get('a') || '';
+      if (!/^[A-Za-z0-9-]{8,64}$/.test(id)) { notFound(); return; }
+
+      var BASE = 'id,issue_no,title,summary,body,category,image_url,read_minutes,source_name,source_url,study_citation,author,published_at';
+      var FULL = BASE + ',image_credit,updated_at,key_takeaways,evidence_level,reviewed_by';
+      function get(cols) {
+        var url = SUPABASE_URL + '/rest/v1/articles?select=' + cols + '&status=eq.published&id=eq.' + encodeURIComponent(id) + '&limit=1';
+        return fetch(url, { headers: { apikey: SUPABASE_ANON, Authorization: 'Bearer ' + SUPABASE_ANON } });
+      }
+      // The newer fields arrive with database update 0015. Until then the
+      // database refuses to list them (400), so ask again without them.
+      get(FULL)
+        .then(function (r) { return r.status === 400 ? get(BASE) : r; })
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (rows) {
+          var a = rows && rows[0];
+          if (!a) { notFound(); return; }
+          document.title = a.title + ' · HeaVit Weekly';
+          var desc = document.querySelector('meta[name="description"]'); if (desc) desc.setAttribute('content', a.summary || '');
+          var takeaways = (a.key_takeaways || []).filter(Boolean);
+          var ev = EVIDENCE[a.evidence_level];
+          var hero = safeUrl(a.image_url);
+          var source = safeUrl(a.source_url);
+          root.innerHTML =
+            '<div class="wk__eyebrow">HeaVit Weekly · Issue ' + esc(a.issue_no) + (a.category ? ' · ' + esc(a.category) : '') + '</div>' +
+            '<h1 class="wk__title">' + esc(a.title) + '</h1>' +
+            '<div class="wk__meta">' + esc(a.author || 'HeaVit Editorial') + ' · ' + esc(a.read_minutes || 3) + ' min read · ' + esc(date(a.published_at)) +
+              (a.updated_at ? ' · Updated ' + esc(date(a.updated_at)) : '') + '</div>' +
+            (a.reviewed_by ? '<div class="wk__reviewed">✓ Reviewed by <strong>' + esc(a.reviewed_by) + '</strong></div>' : '') +
+            (hero ? '<img class="wk__hero" src="' + esc(hero) + '" alt="">' + (a.image_credit ? '<div class="wk__credit">Photo: ' + esc(a.image_credit) + '</div>' : '') : '') +
+            '<p class="wk__summary">' + esc(a.summary) + '</p>' +
+            (takeaways.length ? '<div class="wk__box wk__box--short"><div class="wk__label">In short</div><ul>' + takeaways.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' : '') +
+            (ev ? '<div class="wk__box wk__box--evidence"><div class="wk__label">How strong is the evidence?</div><div><span class="wk__dots">' +
+              (ev[0] ? [1, 2, 3].map(function (i) { return '<i class="' + (i <= ev[0] ? 'on' : '') + '"></i>'; }).join('') : '') +
+              '</span><strong>' + esc(ev[1]) + '</strong></div><div style="font-size:14px;color:var(--muted);margin-top:4px">' + esc(ev[2]) + '</div></div>' : '') +
+            '<div class="wk__body">' + body(a.body) + '</div>' +
+            ((a.source_name || source || a.study_citation) ? '<div class="wk__source"><div class="wk__label">Source</div>' +
+              (a.source_name ? '<strong>' + esc(a.source_name) + '</strong>' : '') +
+              (a.study_citation ? '<div style="font-size:13px;color:var(--muted);margin-top:4px">' + esc(a.study_citation) + '</div>' : '') +
+              (source ? '<div style="margin-top:8px"><a href="' + esc(source) + '" target="_blank" rel="noopener nofollow">Read the original ↗</a></div>' : '') + '</div>' : '') +
+            '<p class="wk__disc">For information only — not medical advice. Talk to your doctor before changing medication or treatment.</p>' +
+            appButtons(a.id);
+        })
+        .catch(function () {
+          root.innerHTML = '<div class="wk__state"><h1 class="h2">Couldn’t load this story</h1><p>Check your connection and refresh the page.</p></div>' + appButtons(id);
+        });
+    })();
+  </script>
+</body>
+</html>
